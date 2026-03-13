@@ -1,0 +1,16 @@
+title: "Test Project Full"
+tagline: "A fully configured test project"
+description: "This project has every field set explicitly for testing."
+tier: flagship
+category: infrastructure
+status: active
+featured: true
+order: 1
+color: "#7C3AFF"
+techStack: [Python, PostgreSQL, FastAPI]
+metrics:
+  - { label: "tools", value: "53" }
+  - { label: "agents", value: "8" }
+links:
+  github: "https://github.com/example/test"
+tags: [testing, fixtures]

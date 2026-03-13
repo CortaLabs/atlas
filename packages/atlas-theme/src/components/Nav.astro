@@ -1,0 +1,91 @@
+---
+import { getProfile } from '../data';
+
+const profile = getProfile();
+const name = profile?.name ?? 'Portfolio';
+---
+
+<nav class="site-nav">
+  <div class="container nav-inner">
+    <a href="/" class="nav-brand">
+      <span class="nav-mark">▲</span>
+      <span class="nav-name">{name}</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Work</a>
+      <a href="/lab">Lab</a>
+      {profile?.links?.github && (
+        <a href={profile.links.github} target="_blank" rel="noopener" class="nav-external">
+          GitHub <span class="arrow">↗</span>
+        </a>
+      )}
+    </div>
+  </div>
+</nav>
+
+<style>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-md) 0;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-mark {
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  .nav-name {
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover {
+    color: var(--text-primary);
+    opacity: 1;
+  }
+
+  .nav-external .arrow {
+    font-size: 0.625rem;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      gap: var(--space-md);
+    }
+  }
+</style>

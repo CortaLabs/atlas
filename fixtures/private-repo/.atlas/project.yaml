@@ -1,0 +1,7 @@
+title: "Secret Project"
+tagline: "This should never appear in output"
+description: "A private project that must not be exported."
+tier: lab
+category: research
+status: private
+private: true

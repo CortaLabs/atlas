@@ -1,0 +1,266 @@
+---
+import Base from '../../layouts/Base.astro';
+import TechBadge from '../../components/TechBadge.astro';
+import { getFlagships, getProjectBySlug } from '../../data';
+
+export function getStaticPaths() {
+  const flagships = getFlagships();
+  return flagships.map(p => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const project = getProjectBySlug(slug!)!;
+const hasContent = !!project.content?.body;
+---
+
+<Base title={`${project.title}`} description={project.description}>
+  <article class="project-page">
+    <div class="container">
+      <header class="project-header animate-in">
+        <div class="project-meta">
+          <span class="project-tier">{project.tier}</span>
+          <span class="project-category">{project.category}</span>
+          <span class:list={['project-status', project.status]}>{project.status}</span>
+        </div>
+        <h1 class="project-title serif">{project.title}</h1>
+        {project.tagline && <p class="project-tagline">{project.tagline}</p>}
+        <p class="project-description animate-in delay-1">{project.description}</p>
+
+        {project.techStack.length > 0 && (
+          <div class="project-stack animate-in delay-2">
+            {project.techStack.map((tech) => (
+              <TechBadge name={tech} />
+            ))}
+          </div>
+        )}
+
+        <div class="project-links animate-in delay-2">
+          {project.links.github && (
+            <a href={project.links.github} target="_blank" rel="noopener" class="project-link">
+              GitHub ↗
+            </a>
+          )}
+          {project.links.live && (
+            <a href={project.links.live} target="_blank" rel="noopener" class="project-link">
+              Live ↗
+            </a>
+          )}
+          {project.links.docs && (
+            <a href={project.links.docs} target="_blank" rel="noopener" class="project-link">
+              Docs ↗
+            </a>
+          )}
+        </div>
+      </header>
+
+      {project.metrics.length > 0 && (
+        <section class="metrics-bar animate-in delay-3">
+          {project.metrics.map((m) => (
+            <div class="metric-item">
+              <span class="metric-value">{m.value}</span>
+              <span class="metric-label">{m.label}</span>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {hasContent && (
+        <section class="project-content animate-in delay-4">
+          <div class="prose" set:html={project.content.body} />
+        </section>
+      )}
+
+      {project.content?.docs && project.content.docs.length > 0 && (
+        <section class="project-docs animate-in delay-5">
+          <h2 class="docs-heading">Documentation</h2>
+          <div class="docs-list">
+            {project.content.docs.filter(d => d.slug !== 'page').map((doc) => (
+              <div class="doc-entry">
+                <h3 class="doc-title serif">{doc.title}</h3>
+                {doc.bodyRaw && (
+                  <div class="prose doc-content" set:html={doc.bodyRaw} />
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <nav class="project-back animate-in">
+        <a href="/">← Back to portfolio</a>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .project-page {
+    padding: var(--space-2xl) 0;
+  }
+
+  .project-header {
+    max-width: var(--content-width);
+    margin-bottom: var(--space-xl);
+  }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--space-lg);
+  }
+
+  .project-tier {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .project-category {
+    color: var(--text-muted);
+  }
+
+  .project-status {
+    color: var(--text-muted);
+  }
+
+  .project-status.active {
+    color: var(--accent-dim);
+  }
+
+  .project-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: var(--space-md);
+  }
+
+  .project-tagline {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-md);
+  }
+
+  .project-description {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: var(--space-lg);
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-lg);
+  }
+
+  .project-links {
+    display: flex;
+    gap: var(--space-md);
+  }
+
+  .project-link {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-accent);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .project-link:hover {
+    border-color: var(--accent-dim);
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  .metrics-bar {
+    display: flex;
+    gap: var(--space-xl);
+    padding: var(--space-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-xl);
+    max-width: var(--content-width);
+  }
+
+  .metric-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .metric-value {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .metric-label {
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .project-content {
+    margin-bottom: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+  }
+
+  .project-docs {
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+  }
+
+  .docs-heading {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-lg);
+  }
+
+  .docs-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .doc-entry {
+    max-width: var(--content-width);
+  }
+
+  .doc-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: var(--space-md);
+  }
+
+  .project-back {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border);
+  }
+
+  .project-back a {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    transition: color 0.15s;
+  }
+
+  .project-back a:hover {
+    color: var(--accent);
+    opacity: 1;
+  }
+</style>

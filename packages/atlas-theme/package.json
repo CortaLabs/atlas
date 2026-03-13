@@ -1,0 +1,16 @@
+{
+  "name": "@atlas/theme",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@atlas/schema": "workspace:*",
+    "astro": "^6.0.4",
+    "zod": "^4.3.6"
+  }
+}

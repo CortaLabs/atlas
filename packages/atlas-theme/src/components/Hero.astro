@@ -1,0 +1,125 @@
+---
+import { getProfile } from '../data';
+
+const profile = getProfile();
+
+const headline = profile?.hero?.headline ?? profile?.role ?? 'Portfolio';
+const subline = profile?.hero?.subline ?? profile?.bio ?? '';
+const name = profile?.name ?? '';
+const role = profile?.role ?? '';
+const specialties = profile?.specialties ?? [];
+---
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content animate-in">
+      {name && <p class="hero-name">{name}</p>}
+      <h1 class="hero-headline serif">{headline}</h1>
+      {subline && <p class="hero-subline animate-in delay-1">{subline}</p>}
+      {specialties.length > 0 && (
+        <div class="hero-tags animate-in delay-2">
+          {specialties.map((s) => (
+            <span class="hero-tag">{s}</span>
+          ))}
+        </div>
+      )}
+    </div>
+    <div class="hero-decoration" aria-hidden="true">
+      <div class="hero-line"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: var(--space-2xl) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+
+  .hero-name {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: var(--space-md);
+  }
+
+  .hero-headline {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero-subline {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 560px;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+
+  .hero-tag {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    border: 1px solid var(--border-accent);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+  }
+
+  .hero-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .hero-line {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--border-accent) 20%,
+      var(--accent-dim) 50%,
+      var(--border-accent) 80%,
+      transparent 100%
+    );
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding: var(--space-xl) 0;
+    }
+
+    .hero-headline {
+      font-size: 2rem;
+    }
+  }
+</style>

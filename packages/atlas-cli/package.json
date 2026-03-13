@@ -1,0 +1,22 @@
+{
+  "name": "@atlas/cli",
+  "version": "0.0.1",
+  "type": "module",
+  "bin": {
+    "atlas": "dist/bin.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@atlas/core": "workspace:*",
+    "@atlas/schema": "workspace:*",
+    "commander": "^14.0.0",
+    "picocolors": "^1.1.1",
+    "yaml": "^2.7.1"
+  }
+}

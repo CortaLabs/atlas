@@ -1,0 +1,6 @@
+title: "Minimal Project"
+tagline: "Only required fields"
+description: "Tests that defaults fill in missing optional fields."
+tier: lab
+category: tool
+status: shipped

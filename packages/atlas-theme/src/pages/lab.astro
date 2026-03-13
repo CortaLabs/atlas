@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getLabProjects } from '../data';
+
+const labs = getLabProjects();
+---
+
+<Base title="Lab">
+  <section class="lab-page">
+    <div class="container">
+      <div class="lab-header animate-in">
+        <h1 class="lab-title serif">Lab</h1>
+        <p class="lab-description">
+          Experiments, side projects, and works in progress.
+          Smaller in scope, still worth seeing.
+        </p>
+        <span class="lab-count">{labs.length} projects</span>
+      </div>
+
+      <div class="lab-grid">
+        {labs.map((project, i) => (
+          <div class="animate-in" style={`animation-delay: ${0.1 + i * 0.04}s`}>
+            <ProjectCard project={project} size="compact" />
+          </div>
+        ))}
+      </div>
+
+      {labs.length === 0 && (
+        <div class="lab-empty animate-in">
+          <p>No lab projects yet. Run <code>atlas scan</code> to discover them.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lab-page {
+    padding: var(--space-2xl) 0;
+  }
+
+  .lab-header {
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lab-title {
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-bottom: var(--space-sm);
+  }
+
+  .lab-description {
+    color: var(--text-secondary);
+    max-width: 480px;
+    font-size: 0.875rem;
+  }
+
+  .lab-count {
+    display: block;
+    margin-top: var(--space-md);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .lab-empty {
+    padding: var(--space-xl);
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  .lab-empty code {
+    font-family: var(--font-mono);
+    background: var(--bg-elevated);
+    padding: 0.15em 0.4em;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+</style>

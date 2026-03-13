@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Atlas output (generated, not committed)
+.atlas-output/
+
+# Local config (users create from atlas.config.example.yaml)
+atlas.config.yaml
+
+# Local profile data (but allow fixtures)
+.atlas/
+!fixtures/**/.atlas/
+
+# Test
+coverage/
+.vitest/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Scribe internal logs
+.scribe/
+
+# Astro generated
+.astro/
+packages/atlas-theme/.astro/
+
+# Debug
+npm-debug.log*
+pnpm-debug.log*

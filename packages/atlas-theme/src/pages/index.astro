@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProfile, getFlagships, getLabProjects } from '../data';
+
+const profile = getProfile();
+const flagships = getFlagships();
+const labs = getLabProjects();
+const pageTitle = profile?.name ? `${profile.name} — Portfolio` : 'Portfolio';
+---
+
+<Base title={pageTitle} description={profile?.bio}>
+  <Hero />
+
+  {flagships.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-header animate-in delay-3">
+          <h2 class="section-label">Selected work</h2>
+          <span class="section-count">{flagships.length}</span>
+        </div>
+        <div class="flagship-grid">
+          {flagships.map((project, i) => (
+            <div class="animate-in" style={`animation-delay: ${0.3 + i * 0.08}s`}>
+              <ProjectCard project={project} size="large" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {labs.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-header animate-in">
+          <h2 class="section-label">Lab</h2>
+          <span class="section-count">{labs.length}</span>
+          <a href="/lab" class="section-link">View all →</a>
+        </div>
+        <div class="lab-grid">
+          {labs.slice(0, 6).map((project, i) => (
+            <div class="animate-in" style={`animation-delay: ${0.1 + i * 0.05}s`}>
+              <ProjectCard project={project} size="compact" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .section {
+    padding: var(--space-xl) 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+
+  .section-count {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  .section-link {
+    margin-left: auto;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    transition: color 0.15s;
+  }
+
+  .section-link:hover {
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  .flagship-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 768px) {
+    .flagship-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-md);
+  }
+</style>

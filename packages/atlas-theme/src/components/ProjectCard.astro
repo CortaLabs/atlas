@@ -1,0 +1,199 @@
+---
+import type { ManifestProject } from '@atlas/schema';
+import TechBadge from './TechBadge.astro';
+
+interface Props {
+  project: ManifestProject;
+  size?: 'large' | 'compact';
+}
+
+const { project, size = 'large' } = Astro.props;
+const href = project.tier === 'flagship' ? `/projects/${project.slug}` : undefined;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag href={href} class:list={['project-card', `card-${size}`, `tier-${project.tier}`]}>
+  <div class="card-header">
+    <div class="card-meta">
+      <span class:list={['card-tier', project.tier]}>{project.tier}</span>
+      <span class="card-category">{project.category}</span>
+    </div>
+    {href && <span class="card-arrow">→</span>}
+  </div>
+
+  <h3 class="card-title serif">{project.title}</h3>
+  {project.tagline && <p class="card-tagline">{project.tagline}</p>}
+
+  {size === 'large' && project.description && (
+    <p class="card-description">{project.description}</p>
+  )}
+
+  {project.techStack.length > 0 && (
+    <div class="card-stack">
+      {project.techStack.slice(0, size === 'large' ? 8 : 4).map((tech) => (
+        <TechBadge name={tech} />
+      ))}
+    </div>
+  )}
+
+  {size === 'large' && project.metrics.length > 0 && (
+    <div class="card-metrics">
+      {project.metrics.slice(0, 3).map((m) => (
+        <div class="metric">
+          <span class="metric-value">{m.value}</span>
+          <span class="metric-label">{m.label}</span>
+        </div>
+      ))}
+    </div>
+  )}
+
+  <div class="card-footer">
+    <span class:list={['card-status', project.status]}>{project.status}</span>
+    {project.links.github && (
+      <span class="card-link">GitHub ↗</span>
+    )}
+  </div>
+</Tag>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s, background 0.2s;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a.project-card:hover {
+    border-color: var(--accent-dim);
+    background: var(--bg-elevated);
+    opacity: 1;
+  }
+
+  a.project-card:hover .card-arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .card-tier {
+    font-weight: 500;
+  }
+
+  .card-tier.flagship {
+    color: var(--flagship);
+  }
+
+  .card-tier.lab {
+    color: var(--lab);
+  }
+
+  .card-category {
+    color: var(--text-muted);
+  }
+
+  .card-arrow {
+    color: var(--text-muted);
+    transition: transform 0.2s, color 0.2s;
+    font-size: 1.125rem;
+  }
+
+  .card-title {
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--text-primary);
+  }
+
+  .card-compact .card-title {
+    font-size: 1.125rem;
+  }
+
+  .card-tagline {
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+  }
+
+  .card-description {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .card-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .card-metrics {
+    display: flex;
+    gap: var(--space-lg);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border);
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .metric-value {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .metric-label {
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .card-status {
+    color: var(--text-muted);
+  }
+
+  .card-status.active {
+    color: var(--accent-dim);
+  }
+
+  .card-status.shipped {
+    color: var(--text-secondary);
+  }
+
+  .card-link {
+    color: var(--text-muted);
+    font-size: 0.625rem;
+  }
+</style>

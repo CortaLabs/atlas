@@ -1,0 +1,16 @@
+version: 1
+roots:
+  - ./fixtures
+output:
+  dir: .atlas-output
+  manifest: atlas.manifest.json
+scan:
+  mode: auto
+defaults:
+  tier: lab
+  status: active
+  category: tool
+privacy:
+  requireExplicitOptIn: false
+ai:
+  enabled: false
